@@ -1,0 +1,196 @@
+AntiCheatElite 0.6.7 — Java 21 offline regression results
+24 + 21 + 12 + 93 = 150 checks passed.
+Real Paper server integration not tested. Compile-only stubs excluded from JAR.
+
+=== EvidenceTest ===
+PASS: normal ground movement
+PASS: sustained excessive movement
+PASS: short movement burst
+PASS: exempt movement
+PASS: sustained ascent
+PASS: unchanged unsupported position is ambiguous; no hover alert
+PASS: sustained active horizontal hover
+PASS: 29-tick hover does not alert
+PASS: movement followed by frozen samples does not alert
+PASS: one large speed spike does not alert
+PASS: sustained 8.8 blocks/sec under conservative floor
+PASS: clean play decays speed suspicion
+PASS: stationary on ground
+PASS: ordinary falling
+PASS: exempt ascent
+PASS: repeated normal jumps
+PASS: independent players
+PASS: motion reset
+PASS: regular combat timing heuristic
+PASS: irregular combat timing
+PASS: combat reset
+PASS: scores accumulate beyond old cap without rescaling increments
+PASS: speed caps at 100
+PASS: clean evaluations still decay to zero
+24 checks passed
+=== SuspicionBoardTest ===
+PASS: below threshold ignored
+PASS: combat timing excluded
+PASS: isolated maximum score cannot list player
+PASS: less than 40 ticks is insufficient
+PASS: 40 ticks sustained high evidence creates listing
+PASS: repeat high evidence does not announce
+PASS: peak increases
+PASS: second player evidence independent
+PASS: grace resets pending confirmation
+PASS: fresh continuous evidence confirms after grace
+PASS: descending ranking
+PASS: active listings retained until expiry
+PASS: expires at configured lifetime
+PASS: moderator dismissal
+PASS: dismissal resets pending confirmation
+PASS: new sustained evidence may relist
+PASS: session reset
+PASS: gaps break confirmation
+PASS: different check cannot borrow speed confirmation
+PASS: stationary false-positive replay never enters suspicion
+PASS: sustained simulated ascent enters suspicion
+21 suspicion checks passed
+=== KillAuraTest ===
+PASS: first regular sequence adds four points but stays below test alert threshold
+PASS: repeated regular timing raises a KillAura finding
+PASS: single target does not score switching
+PASS: irregular single-target attacks do not alert
+PASS: repeated rapid target switches raise a finding
+PASS: slow switching outside rolling window does not score
+PASS: same-tick hits cannot inflate scores
+PASS: inactivity resets KillAura history and points
+PASS: combat lifecycle reset clears both checks
+PASS: independent combat scores cap at 100
+PASS: another player has independent evidence
+PASS: combat-only scores never populate movement suspicion list
+12 KillAura engine checks passed
+=== AdapterTest ===
+PASS: public help explains without exposing staff commands
+PASS: ordinary player cannot view suspicion list
+PASS: authorized viewer can view list
+PASS: administrator can view list
+PASS: status access restricted
+PASS: reload access restricted
+PASS: admin status shows version
+PASS: staff help contains tools
+PASS: ordinary player cannot access scoring guide
+PASS: maximum score described as urgent review not proof
+PASS: guide explains separate scores
+PASS: guide describes actual scoring increments and decay
+PASS: guide describes list confirmation and peak semantics
+PASS: guide uses configured threshold
+PASS: public help does not advertise private scoring guide
+PASS: operator help advertises scoring guide
+PASS: maximum peak labeled critical on private list
+PASS: ordinary player cannot clear board
+PASS: list-only staff cannot clear board
+PASS: test has active motion and combat evidence
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin clearSuspicionList
+INFO: Suspicion list cleared by TestSender: 2 entries removed.
+PASS: admin clears all confirmed entries
+PASS: clear resets movement but preserves combat evidence
+PASS: clear discards pending confirmation
+PASS: clear preserves historical violation log
+PASS: list reports empty after clear
+PASS: new sustained evidence can relist after clear
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin clearSuspicionList
+INFO: Suspicion list cleared by TestSender: 1 entries removed.
+PASS: admin clear works
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin clearSuspicionList
+INFO: Suspicion list cleared by TestSender: 0 entries removed.
+PASS: clearing empty list is safe
+PASS: admin help advertises clear command
+PASS: scoring guide advertises clear command
+PASS: actual kick message does not accuse cheating
+PASS: ban status classified correctly
+PASS: Paper banned cause classified correctly
+PASS: cancelled kick not announced
+PASS: disabled removal notices leave message unchanged
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin onEnable
+INFO: Elite active: alert only; private suspicion list. Use Elite alone while calibrating movement checks.
+PASS: onEnable registers original and KillAura listeners exactly once
+PASS: KillAura listener observes only non-cancelled events at MONITOR
+PASS: KillAura enabled by default and visible in status
+PASS: operator guide explains KillAura scoring and limitations
+PASS: screen is private to admin
+PASS: view-only staff cannot inspect
+PASS: offline player is not presented as clean
+PASS: case-insensitive online lookup; missing state stays unavailable
+PASS: clean report shows all six checks and no current ban basis
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin report
+WARNING: 2026-12-07T06:34:13.673146202Z ScreenPlayer uuid=09db46f9-e2db-4579-8f8b-2353e2ca5417 SPEED score=6.0/100 observed=20.000 ping=45 tps=20.0
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin report
+WARNING: 2026-12-07T06:34:13.677981605Z ScreenPlayer uuid=09db46f9-e2db-4579-8f8b-2353e2ca5417 SPEED score=46.0/100 observed=20.000 ping=45 tps=20.0
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin report
+WARNING: 2026-12-07T06:34:13.679395363Z ScreenPlayer uuid=09db46f9-e2db-4579-8f8b-2353e2ca5417 SPEED score=86.0/100 observed=20.000 ping=45 tps=20.0
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin report
+INFO: Suspicion listed: ScreenPlayer SPEED score=96.0/100
+PASS: screen test reaches critical movement score
+PASS: sustained critical finding reports priority review with reasons and no automatic ban
+PASS: inspection includes peak, count, measured value and detection context
+PASS: inspection leaves current score intact
+PASS: high latency prevents priority ban review
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin clearSuspicionList
+INFO: Suspicion list cleared by TestSender: 1 entries removed.
+PASS: clear resets movement review history as well as scores and list
+PASS: inspection and clear preserve persistent evidence
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin report
+WARNING: 2026-12-07T06:34:13.690851689Z ScreenPlayer uuid=09db46f9-e2db-4579-8f8b-2353e2ca5417 KILLAURA score=8.0/100 observed=4.000 ping=45 tps=20.0 heuristic-only
+PASS: critical combat-only score does not recommend a ban
+PASS: regular player cannot reset an individual
+PASS: view-only staff cannot reset an individual
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin clearPlayer
+INFO: Individual evidence cleared by TestSender: ScreenPlayer uuid=09db46f9-e2db-4579-8f8b-2353e2ca5417
+PASS: individual clear works for unlisted online player, case insensitive
+PASS: individual clear removes active scores and session history
+PASS: individual reset preserves other player evidence
+PASS: individual reset preserves historical evidence log
+PASS: unknown player is reported without side effects
+PASS: two independent confirmed entries ready for reset
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin clearPlayer
+INFO: Individual evidence cleared by TestSender: ScreenPlayer uuid=09db46f9-e2db-4579-8f8b-2353e2ca5417
+PASS: individual clear removes only target's confirmed entry
+PASS: individual clear removes pending confirmation
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin clearPlayer
+INFO: Individual evidence cleared by TestSender: OtherPlayer uuid=764241d2-1599-4b88-8998-7e3847b1ea7f
+PASS: offline listed player can be cleared
+PASS: legacy config thresholds migrate to 100 scale
+PASS: migration is idempotent
+PASS: custom new-scale threshold preserved
+PASS: staff help advertises screen
+PASS: public help keeps screen private
+PASS: regular player cannot write notes
+PASS: view-only staff cannot read notes
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin addNote
+INFO: Staff note added by TestSender for ScreenPlayer uuid=09db46f9-e2db-4579-8f8b-2353e2ca5417
+PASS: admin adds multi-word note case-insensitively
+PASS: read note with staff author and player
+PASS: screen includes note
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin clearPlayer
+INFO: Individual evidence cleared by TestSender: ScreenPlayer uuid=09db46f9-e2db-4579-8f8b-2353e2ca5417
+PASS: individual reset preserves notes
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin clearSuspicionList
+INFO: Suspicion list cleared by TestSender: 0 entries removed.
+PASS: global reset preserves notes
+PASS: notes persist across plugin instances and offline lookup
+Dec 07, 2026 6:34:13 AM elite.ElitePlugin addNote
+INFO: Staff note added by TestSender for ScreenPlayer uuid=09db46f9-e2db-4579-8f8b-2353e2ca5417
+PASS: offline note and newest-first history
+PASS: unknown player rejected
+PASS: oversized note rejected
+PASS: multiline note rejected
+PASS: help lists canonical commands only
+PASS: removed subcommand: help
+PASS: removed subcommand: score
+PASS: removed subcommand: scoring
+PASS: removed subcommand: clear
+PASS: removed subcommand: inspect
+PASS: removed subcommand: screen
+PASS: removed subcommand: reset
+PASS: removed subcommand: dismiss
+PASS: removed duplicate individual reset
+PASS: removed command alias: acinspect
+PASS: removed command alias: suspicelist
+PASS: removed command alias: suslist
+93 offline adapter checks passed

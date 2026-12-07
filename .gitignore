@@ -1,0 +1,14 @@
+target/
+build-offline/
+.idea/
+.vscode/
+*.iml
+*.log
+plugins/
+world*/
+server.properties
+ops.json
+whitelist.json
+banned-*.json
+usercache.json
+.env

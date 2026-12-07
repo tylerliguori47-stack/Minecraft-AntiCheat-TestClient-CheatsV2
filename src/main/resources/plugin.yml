@@ -1,0 +1,40 @@
+name: AntiCheatElite
+version: 0.6.7
+main: elite.ElitePlugin
+api-version: '1.21'
+commands:
+  acelite:
+    description: Access staff status, reload and individual reset
+    usage: /acelite <status|reload|clear <player>>
+  acscreen:
+    description: Privately screen an online player for anti-cheat evidence
+    usage: /acscreen <player>
+    permission: acelite.admin
+  acnote:
+    description: Save a private staff observation for a known player
+    usage: /acnote <player> <note>
+    permission: acelite.admin
+  acnotes:
+    description: Read private staff notes for a known player
+    usage: /acnotes <player>
+    permission: acelite.admin
+  acscore:
+    description: Explain suspicion scoring to administrators
+    usage: /acscore
+    permission: acelite.admin
+  achelp:
+    description: Explain how AntiCheatElite works
+    usage: /achelp
+  suspicionlist:
+    description: View recent high-suspicion players or clear the list (admin only for clear)
+    usage: /suspicionlist [clear]
+    permission: acelite.suspicion
+permissions:
+  acelite.admin:
+    default: op
+    children:
+      acelite.suspicion: true
+  acelite.alert:
+    default: op
+  acelite.suspicion:
+    default: op

@@ -1,0 +1,22 @@
+# Alert only. Calibrate with normal play before any enforcement.
+max-speed-bps: 10.5
+max-ping-ms: 180
+min-tps: 18.0
+score-scale: 100
+alert-score: 20.0
+alert-cooldown-ticks: 100
+movement-grace-ticks: 80
+combat-enabled: true
+# Additional combat evidence only; no suspicion-list entry or automatic penalty.
+killaura-enabled: true
+
+# Console and file logs are always enabled. Optional private messages to staff.
+staff-alerts: false
+# Public leave messages for actual kicks and online bans, not suspicion.
+announce-removals: true
+
+# Private staff-only list. No public broadcast option or automatic penalties.
+suspicion:
+  enabled: true
+  threshold: 80.0
+  expiry-seconds: 600
